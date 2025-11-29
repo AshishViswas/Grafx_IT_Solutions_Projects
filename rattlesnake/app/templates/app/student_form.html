@@ -1,0 +1,47 @@
+<h1>Student Form</h1>
+<div>
+<form method="POST" enctype="multipart/form-data">{% csrf_token %}
+    <table>
+        <tr>
+            <td>Name</td>
+            <td>:</td>
+            <td>{{ form.name }}</td>
+        </tr>
+        <tr>
+            <td>Identity Number</td>
+            <td>:</td>
+            <td>{{ form.identityNumber }}</td>
+        </tr>
+        <tr>
+            <td>Department</td>
+            <td>:</td>
+            <td>{{ form.department }}</td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td>:</td>
+            <td>{{ form.address }}</td>
+        </tr>
+        <tr>
+            <td>Profile Pic</td>
+            <td>:</td>
+            <td>
+                {{ form.image }}
+                {% if form.instance.image %}
+                    <br>
+                    <img src="{{ form.instance.image.url }}" width="200" height="auto" style="margin-top:10px;">
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td><input type="submit" value="Save"></td>
+        </tr>
+    </table>
+</form>
+</div>
+
+<div style="margin-top: 20px; align-self: center;">
+{% load static %}<video width="320" height="240" autoplay muted loop controls>
+    <source src="{%static "app/video.mp4" type="video/mp4" %}">
+</video>
+</div>

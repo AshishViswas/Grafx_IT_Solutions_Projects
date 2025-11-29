@@ -1,0 +1,20 @@
+<!-- <h1>Confirm Delete Student</h1> -->
+
+<div style="font-size: 20px;">
+<form method="post">{% csrf_token %}
+    Are you sure you want to delete "{{ object }}" ?
+    <input type="submit" value="Submit" />
+</form>
+
+{% if object.image %}
+    <img src="{{ object.image.url }}" alt="{{ object.name }}" style="width:200px;height:auto;"><br><br>
+{% else %}
+    <p>No profile picture uploaded.</p>
+{% endif %}
+</div>
+
+<div style="margin-top: 20px; align-self: center;">
+{% load static %}<video width="320" height="240" autoplay muted loop controls>
+    <source src="{%static "app/video.mp4" type="video/mp4" %}">
+</video>
+</div>
